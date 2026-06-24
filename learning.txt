@@ -1,0 +1,22 @@
+/*
+
+1>  Concept used in: 2827. Number of Beautiful Integers in the Range
+To Check if a number n, is divisible by k, we don't need the complete number at once.
+    we can check it by creating the number digit by digit.
+    
+    we can just maintain a modRemainder to check at last it's divisible or not.
+
+    [ newRemainder = (remainderTillNow*10 + curr_digit)%k ]
+
+2> Concept used in: 2719. Count of Integers
+When Modulo operating with two nums, num1 and num2, Assuming that num2 result will be greater than num1 is wrong.
+    It might be the case that After application of mod, num2 might have the smaller value than num1 even it's not the real case.
+    So, while subtracting the res(num2) - res(num1), we always use:
+
+    (res(num2) - res(num1) + mod )%mod [ irrespective of the case that res(num2) > res(num1) as explained earlier.]
+
+
+
+
+
+*/

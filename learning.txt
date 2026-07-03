@@ -51,5 +51,41 @@ the flattened index is
 Notice that each multiplication is by the size of the next dimension.
 
 
-6> 
+6> Dijstra Optimization
+
+while (!pq.isEmpty()) {
+
+        Edge curr = pq.poll();
+
+        if (curr.w() > dist[curr.v()])
+            continue;
+
+        for (Edge next : graph.get(curr.v())) {
+
+            int newDist = curr.w() + next.w();
+
+            if (newDist < dist[next.v()]) {
+                dist[next.v()] = newDist;
+                pq.offer(new Edge(next.v(), newDist));
+            }
+        }
+    }
+
+7> DSU 2D coordinates working
+
+Flatten the coordinate to 1D by using this:
+
+int index = row * cols + col;
+
+And later on Reverse is:
+
+int row = index / cols;
+int col = index % cols;
+
+Note: cols represents total column,
+
+
+8> 
+
+
 */

@@ -1,24 +1,28 @@
+
 /*
 
-1>  Concept used in: 2827. Number of Beautiful Integers in the Range
-To Check if a number n, is divisible by k, we don't need the complete number at once.
-    we can check it by creating the number digit by digit.
-    
-    we can just maintain a modRemainder to check at last it's divisible or not.
+1> Concept used in: 2827. Number of Beautiful Integers in the Range
 
-    [ newRemainder = (remainderTillNow*10 + curr_digit)%k ]
+To check whether a number is divisible by k while building it digit-by-digit,
+there is no need to store the complete number.
+
+Maintain only the remainder.
+
+newRemainder = (oldRemainder * 10 + currentDigit) % k
+
 
 2> Concept used in: 2719. Count of Integers
-When Modulo operating with two nums, num1 and num2, Assuming that num2 result will be greater than num1 is wrong.
-    It might be the case that After application of mod, num2 might have the smaller value than num1 even it's not the real case.
-    So, while subtracting the res(num2) - res(num1), we always use:
 
-    (res(num2) - res(num1) + mod )%mod [ irrespective of the case that res(num2) > res(num1) as explained earlier.]
+While subtracting two values under modulo,
+never assume res2 >= res1 after taking modulo.
+
+Always write:
+
+(res2 - res1 + MOD) % MOD
 
 
+3> Change Base of a Number
 
-
-3> How to change base of an integer. Like How to convert Base 10 to base 8 or something?
 public static String toBase(int n, int base) {
     if (n == 0) return "0";
 
@@ -32,60 +36,109 @@ public static String toBase(int n, int base) {
     return sb.reverse().toString();
 }
 
-4> In Multidimensional array, Put small dimensions first and large dimensions last. (To Avoid the TLE)
 
-5> To Flatten a Multidimensional Array to A single Dimensional Value:
+4> Multidimensional DP Optimization
 
-For dimensions:
+Keep the smallest dimensions first and the largest dimensions last.
+
+Example:
+
+dp[2][2][1000]   // Better
+dp[1000][2][2]   // Slower (cache locality)
+
+
+5> Flattening Multi-dimensional Arrays
+
+For
 
 [a][b][c][d]
 
-with sizes:
+having sizes
 
 A, B, C, D
 
-the flattened index is
+Flatten:
 
 ((a * B + b) * C + c) * D + d
 
-Notice that each multiplication is by the size of the next dimension.
+Rule:
+Multiply by the size of the NEXT dimension.
 
 
-6> Dijstra Optimization
+6> Dijkstra Optimization (Lazy Deletion)
 
 while (!pq.isEmpty()) {
 
-        Edge curr = pq.poll();
+    Edge curr = pq.poll();
 
-        if (curr.w() > dist[curr.v()])
-            continue;
+    if (curr.w() > dist[curr.v()])
+        continue;
 
-        for (Edge next : graph.get(curr.v())) {
+    ...
+}
 
-            int newDist = curr.w() + next.w();
+Reason:
+A node may exist multiple times inside the priority queue.
+Ignore stale entries.
 
-            if (newDist < dist[next.v()]) {
-                dist[next.v()] = newDist;
-                pq.offer(new Edge(next.v(), newDist));
-            }
-        }
-    }
 
-7> DSU 2D coordinates working
+7> DSU on 2D Grid
 
-Flatten the coordinate to 1D by using this:
+Flatten:
 
 int index = row * cols + col;
 
-And later on Reverse is:
+Reverse:
 
 int row = index / cols;
 int col = index % cols;
 
-Note: cols represents total column,
+Note:
+Always multiply by total number of columns.
 
 
-8> 
+8> BFS Optimization (Very Common TLE)
+
+Always mark a node visited WHEN ENQUEUEING,
+NOT when dequeuing.
+
+Correct:
+
+vis[src] = true;
+q.offer(src);
+
+while (!q.isEmpty()) {
+
+    Node curr = q.poll();
+
+    for (Node next : neighbours) {
+
+        if (!vis[next]) {
+            vis[next] = true;      // Mark before pushing
+            q.offer(next);
+        }
+    }
+}
+
+Wrong:
+
+q.offer(src);
+
+while (!q.isEmpty()) {
+
+    Node curr = q.poll();
+    vis[curr] = true;
+
+    ...
+}
+
+Reason:
+If visited is marked after popping,
+multiple parents can insert the same node into the queue,
+causing excessive queue size and possible TLE.
+
+9> 
 
 
 */
+

@@ -137,7 +137,25 @@ If visited is marked after popping,
 multiple parents can insert the same node into the queue,
 causing excessive queue size and possible TLE.
 
-9> 
+9> Fibonacci Growth Observation
+
+The Fibonacci sequence grows exponentially.
+
+F(n) ≈ φⁿ / √5, where φ ≈ 1.618.
+
+Therefore, the number of Fibonacci terms not exceeding a value M is:
+
+O(log M)
+
+Examples:
+- M = 10⁹  → Only first 44 Fibonacci numbers (F₀ to F₄₃) fit.
+- F₄₃ = 701408733
+- F₄₄ = 1134903170 (> 10⁹)
+
+Hence, whenever an algorithm iterates over Fibonacci numbers up to M,
+its complexity is O(log M), not O(M).
+
+10> 
 
 
 */
